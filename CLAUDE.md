@@ -28,7 +28,7 @@ A static, clickable mock-up of the Mangaroa Farms site (wireframe v5): the homep
 URLs come from Figma prototype reactions. Anything without one is `#`.
 
 ## Deploy
-- Static site on Vercel, no build command, output is the repo root. `vercel.json` adds a `noindex` header.
+- Live on GitHub Pages from `main`: https://mangaroa-farms.github.io/website-v5/ . `vercel.json` is kept for a later Vercel link.
 - The Vercel project should sit in the same Vercel team as the other Mangaroa-Farms repos (stories, events), linked to this GitHub repo so a push to `main` deploys.
 - No custom domain. The repo homepage points at the `*.vercel.app` URL.
 

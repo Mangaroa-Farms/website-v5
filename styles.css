@@ -449,8 +449,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   .phero { height: 560px; }
   .phero__title { font-size: 48px; letter-spacing: -1px; }
   .crow { padding: 64px 0 72px; }
-  .card35 { flex-basis: 78vw; }
-  .people__grid { grid-template-columns: repeat(2, 1fr); }
+  .people { padding: 64px 0; }
+  .people__grid { grid-template-columns: repeat(3, 1fr); gap: 28px 12px; margin-top: 32px; }
+  .person { font-size: 13px; gap: 8px; }
+  .person img, .person__ph { width: 96px; }
+  .people__gift { margin-top: 48px; }
+  .card35 { flex-basis: 80vw; }
+  .card35 h3 { font-size: 24px; line-height: 30px; }
+  .card35 p { font-size: 15px; line-height: 23px; }
+  .footer__cols--5 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 24px; }
+  .footer__cols--5 a { white-space: normal; }
+  .nav__drop-btn span { display: none; }
+  .fullband { min-height: 520px; }
+  .projects .head-row .link-underline { margin-top: 8px; }
   .people__gift { font-size: 24px; line-height: 32px; }
   .logos { padding: 64px 20px; }
   .logos__row { justify-content: center; }
