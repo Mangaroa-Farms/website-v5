@@ -16,12 +16,13 @@ def img(h):
 # ---------- Links ----------
 PAGES = {
     "home": "index.html", "purpose": "purpose.html", "farm": "farm.html", "learn": "learn.html",
-    "life": "life.html", "visit": "visit-us.html", "stay": "stay.html", "book": "book-your-event.html",
+    "life": "life.html", "visit": "visit-us.html", "tours": "visit-us.html#tours", "stay": "stay.html", "book": "book-your-event.html",
     "volunteer": "volunteer.html", "meat": "order-meat.html", "stories": "stories.html", "contact": "contact.html",
 }
 EXPLORE = [("Visit us", "visit", "Hours, directions and the Farm Loop"),
+           ("Tours", "tours", "Garden tours and private group visits"),
            ("Stay with us", "stay", "Woodcote Lodge and retreat stays"),
-           ("Book your event", "book", "Weddings, workshops and venue hire"),
+           ("Book venue", "book", "Weddings, workshops and venue hire"),
            ("Volunteer", "volunteer", "Planting days and Mahi Exchange"),
            ("Order meat online", "meat", "Beef and lamb, pickup or delivery"),
            ("Stories", "stories", "News and recipes from the valley")]
