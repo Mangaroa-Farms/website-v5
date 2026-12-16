@@ -219,3 +219,9 @@
     el.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
   });
 })();
+
+// Respect reduced motion: pause the hero background film
+(function () {
+  var v = document.querySelector('video.hero__img');
+  if (v && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.pause(); v.removeAttribute('autoplay'); }
+})();

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@600;700&family=Source+Serif+4:ital,wght@1,400&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
@@ -37,18 +37,18 @@
 
 <!-- 01 Opening · Photo hero -->
 <section class="hero">
-  <img class="hero__img" src="images/hero.jpg" alt="A group of visitors standing among tall plants in the market garden while a guide talks" fetchpriority="high">
+  <video class="hero__img" autoplay muted loop playsinline
+         poster="https://zyt22zfxvfe3ggdj.public.blob.vercel-storage.com/kmd/header-v2-poster.jpg"
+         aria-label="Aerial film of the Mangaroa valley">
+    <source src="https://zyt22zfxvfe3ggdj.public.blob.vercel-storage.com/kmd/header-v2.mp4" type="video/mp4" />
+  </video>
   <div class="hero__shade"></div>
-  <button class="hero__video" type="button">
-    <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z" fill="#fff"/></svg>
-    Background video
-  </button>
   <div class="wrap hero__content">
     <h1 class="hero__title">Growing a place where people and nature thrive together.</h1>
     <p class="hero__lede">We're exploring what it means to live in deeper relationship with the land and one another, through community resilience, education and wellbeing.</p>
     <div class="hero__ctas">
-      <a href="visit-us.html" class="btn btn--white">Visit us</a>
-      <a href="#newsletter" class="btn btn--outline-light">Subscribe to newsletter</a>
+      <a href="life.html" class="btn btn--cream">Life at Mangaroa</a>
+      <a href="purpose.html" class="btn btn--outline-light">Why we're here</a>
     </div>
     <div class="hero__follow">
       <span>Follow</span>
@@ -77,30 +77,36 @@
 <section class="whatwedo">
   <div class="wrap">
     <h2 class="h-section">What we do</h2>
-    <div class="cards4">
+    <div class="cards4 cards5">
       <article class="card4">
-        <div class="card4__img"><img src="images/card-farm-shop.jpg" alt="Fresh produce on display at the Kete Kai farm shop" loading="lazy"></div>
-        <h3>Visit the Farm Shop</h3>
-        <p>Kete Kai is open seven days, with veges from our market garden and fresh food from 101 local suppliers.</p>
-        <a href="visit-us.html" class="link-arrow">See shop hours →</a>
+        <div class="card4__img"><img src="images/p/dc9810ac8b.jpg" alt="Planting seedlings together on the farm" loading="lazy"></div>
+        <h3>Why we’re here</h3>
+        <p>Our charitable commitment to ecological regeneration, education and community resilience.</p>
+        <a href="purpose.html" class="link-arrow">Our Purpose →</a>
       </article>
       <article class="card4">
-        <div class="card4__img"><img src="images/card-events.jpg" alt="People gathered at a Mangaroa event" loading="lazy"></div>
-        <h3>Upcoming events</h3>
-        <p>Workshops, planting days, festivals and gatherings through the year.</p>
-        <a href="#" class="link-arrow">Learn more →</a>
+        <div class="card4__img"><img src="images/p/6c79a0aaa8.jpg" alt="Green hills and pasture in the Mangaroa valley" loading="lazy"></div>
+        <h3>About the Farm</h3>
+        <p>Explore our working farm, food systems, wetlands, forests and restoration efforts.</p>
+        <a href="farm.html" class="link-arrow">The farm →</a>
       </article>
       <article class="card4">
         <div class="card4__img"><img src="images/card-learning.jpg" alt="Children running through a puddle on the farm" loading="lazy"></div>
         <h3>Learning together</h3>
         <p>Earth School, practical learning, workshops and meaningful gatherings.</p>
-        <a href="#" class="link-arrow">Learn more →</a>
+        <a href="learn.html" class="link-arrow">Education programs →</a>
       </article>
       <article class="card4">
-        <div class="card4__img"><img src="images/card-life.jpg" alt="A home in the Mangaroa valley" loading="lazy"></div>
+        <div class="card4__img"><img src="images/p/8241e57e12.jpg" alt="Families gathered at a farm event" loading="lazy"></div>
         <h3>Life at Mangaroa</h3>
-        <p>Housing and ways of living in place, as part of a growing neighbourhood in the valley.</p>
-        <a href="#" class="link-arrow">Learn more →</a>
+        <p>Meet the people, families and independent initiatives contributing to life in the valley.</p>
+        <a href="life.html" class="link-arrow">Life at Mangaroa →</a>
+      </article>
+      <article class="card4">
+        <div class="card4__img"><img src="images/p/6b23f0ec4d.jpg" alt="People harvesting together in the market garden" loading="lazy"></div>
+        <h3>Explore our offerings</h3>
+        <p>The farm shop, pick-your-own, gardens, accommodation and gathering spaces.</p>
+        <a href="visit-us.html" class="link-arrow">Explore offerings →</a>
       </article>
     </div>
   </div>
@@ -110,9 +116,11 @@
 <section class="split split--img-left">
   <div class="split__img"><img src="images/split-community.jpg" alt="People working together on the land at Mangaroa" loading="lazy"></div>
   <div class="split__text">
-    <p class="eyebrow eyebrow--green">Our purpose</p>
+    <p class="eyebrow eyebrow--green">Welcome to Mangaroa Farms</p>
     <h2 class="h-section">Community resilience, education &amp; wellbeing</h2>
-    <p class="body-lg">Rooted in a working regenerative farm in Te Awa Kairangi, our charitable work brings together ecological restoration, food growing and education. Around it, a neighbourhood of families, makers and growers is building a more resilient future.</p>
+    <p class="body-lg">Rooted in a working regenerative farm in Te Awa Kairangi, our charitable work brings together ecological restoration, growing nutritious kai, education and community participation.</p>
+    <p class="body-lg">Around this work, a wider neighbourhood of families, makers, growers, educators and entrepreneurs is growing here, each contributing in their own way to a more resilient future.</p>
+    <p class="body-lg">Together, we're learning what becomes possible when care for a place is a shared, long-term commitment.</p>
     <div class="btn-row"><a href="purpose.html" class="btn btn--outline">Our purpose</a></div>
   </div>
 </section>
@@ -487,6 +495,6 @@
 
 <div class="wf-tag" aria-hidden="true">Wireframe mock-up</div>
 
-<script src="main.js?v=5" defer></script>
+<script src="main.js?v=6" defer></script>
 </body>
 </html>
