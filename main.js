@@ -167,12 +167,40 @@
 (function () {
   document.querySelectorAll('.nav__drop').forEach(function (d) {
     var b = d.querySelector('.nav__drop-btn');
-    b.addEventListener('click', function () {
-      var open = d.classList.toggle('is-open');
+    var menu = d.querySelector('.nav__drop-menu');
+    var items = menu ? Array.prototype.slice.call(menu.querySelectorAll('a')) : [];
+    b.setAttribute('aria-haspopup', 'true');
+    function setOpen(open) {
+      d.classList.toggle('is-open', open);
       b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    b.addEventListener('click', function () { setOpen(!d.classList.contains('is-open')); });
+    document.addEventListener('click', function (e) { if (!d.contains(e.target)) setOpen(false); });
+
+    /* Desktop pointer: open on hover with a forgiving close delay */
+    var hoverable = window.matchMedia('(hover: hover) and (min-width: 901px)');
+    var closeT;
+    d.addEventListener('pointerenter', function () { if (!hoverable.matches) return; clearTimeout(closeT); setOpen(true); });
+    d.addEventListener('pointerleave', function () { if (!hoverable.matches) return; closeT = setTimeout(function () { setOpen(false); }, 220); });
+
+    /* Keyboard: ArrowDown from the button enters the menu; arrows cycle; Home/End jump; Escape closes */
+    b.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); if (items[0]) items[0].focus(); }
     });
-    document.addEventListener('click', function (e) { if (!d.contains(e.target)) { d.classList.remove('is-open'); b.setAttribute('aria-expanded', 'false'); } });
-    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { d.classList.remove('is-open'); b.setAttribute('aria-expanded', 'false'); b.focus(); } });
+    d.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { setOpen(false); b.focus(); return; }
+      if (!d.classList.contains('is-open') || !items.length) return;
+      var i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); (items[i + 1] || items[0]).focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); (i <= 0 ? b : items[i - 1]).focus(); }
+      else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+      else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
+    });
+
+    /* Close when focus leaves the whole dropdown (tabbing past the end) */
+    d.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !d.contains(e.relatedTarget)) setOpen(false);
+    });
   });
 
   document.querySelectorAll('[data-banner]').forEach(function (el) {

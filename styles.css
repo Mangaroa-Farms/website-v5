@@ -474,3 +474,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   .nav__links .nav__drop-menu a { padding: 8px 0 8px 16px; border: 0; }
   .nav__drop-menu span { display: none; }
 }
+
+/* Biome Trust band (ref 16 Dec · 541:1988) */
+.biome { background: var(--ink); color: var(--cream-2); padding: 104px 0 120px; }
+.biome .h-section { color: #fff; }
+.biome__intro { margin-top: 24px; max-width: 920px; color: rgba(255,255,255,.85); }
+.biome__photos { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.biome__photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.btn--cream { background: var(--butter); color: var(--ink); border-color: var(--butter); }
+.btn--cream:hover { background: #fff; border-color: #fff; }
+@media (max-width: 900px) {
+  .biome { padding: 64px 0 72px; }
+  .biome__photos { grid-template-columns: 1fr; gap: 16px; margin-top: 32px; }
+}
