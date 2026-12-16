@@ -487,3 +487,26 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
   .biome { padding: 64px 0 72px; }
   .biome__photos { grid-template-columns: 1fr; gap: 16px; margin-top: 32px; }
 }
+
+/* Nav v3: right-aligned cluster · search icon · Explore as the feature pill */
+.nav__links { position: static; transform: none; margin-left: auto; }
+.nav__actions { gap: 22px; margin-left: 30px; }
+.nav__search { display: inline-flex; align-items: center; color: var(--ink); }
+.nav__search:hover { color: var(--green); }
+.nav__drop-btn.btn { font-size: 16px; letter-spacing: 0; text-transform: none; height: 52px; padding: 0 24px; gap: 9px; color: var(--cream); background: var(--green); border-color: var(--green); }
+.nav__drop-btn.btn:hover { background: #2b4d39; }
+.nav__drop-btn .chev { transition: transform .2s ease; }
+.nav__drop.is-open .chev { transform: rotate(180deg); }
+.nav__drop.is-current .nav__drop-btn { text-decoration: none; }
+.nav__drop-menu { left: auto; right: 0; width: 236px; padding: 10px 0; top: calc(100% + 14px); }
+.nav__drop-menu::before { top: -16px; height: 16px; }
+.nav__drop-menu a { display: block; padding: 11px 22px; font-size: 16px; font-weight: 500; color: var(--ink); text-decoration: none; letter-spacing: 0; text-transform: none; }
+@media (max-width: 900px) {
+  .nav__actions { gap: 12px; }
+  .nav__drop-btn.btn { height: 40px; padding: 0 16px; font-size: 14px; }
+  /* override the old in-panel accordion rules — the menu is a true dropdown on mobile now */
+  .nav__drop-menu { display: none; position: absolute; top: calc(100% + 10px); right: 0; left: auto; width: 220px; background: var(--cream); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.12); padding: 8px 0; }
+  .nav__drop-menu::before { display: none; }
+  .nav__drop.is-open .nav__drop-menu, .nav__drop:focus-within .nav__drop-menu { display: block; }
+  .nav__drop-menu a { padding: 11px 18px; font-size: 15px; }
+}

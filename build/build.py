@@ -70,12 +70,12 @@ def header(active):
         nav.append(f'<a href="{PAGES[key]}"{cur}>{label}</a>')
     ex_active = active in [k for _, k, _ in EXPLORE]
     items = "".join(
-        f'<a href="{PAGES[k]}"{" aria-current=\"page\"" if k == active else ""}><strong>{E(t)}</strong><span>{E(d)}</span></a>'
+        f'<a href="{PAGES[k]}"{" aria-current=\"page\"" if k == active else ""}>{E(t)}</a>'
         for t, k, d in EXPLORE)
-    nav.append(f'''<div class="nav__drop{" is-current" if ex_active else ""}">
-          <button type="button" class="nav__drop-btn" aria-expanded="false" aria-controls="explore-menu">Explore <span aria-hidden="true">▾</span></button>
+    explore = f'''<div class="nav__drop{" is-current" if ex_active else ""}">
+          <button type="button" class="nav__drop-btn btn btn--green" aria-expanded="false" aria-controls="explore-menu">Explore <svg class="chev" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></button>
           <div class="nav__drop-menu" id="explore-menu">{items}</div>
-        </div>''')
+        </div>'''
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="announce"><a href="farm.html#pick-your-own" class="announce__link">Pick Your Own is back in December →</a></div>
@@ -87,8 +87,8 @@ def header(active):
         {"".join(nav)}
       </nav>
       <div class="nav__actions">
-        <a href="#" class="nav__search">Search</a>
-        <a href="visit-us.html" class="btn btn--green">Plan your visit</a>
+        <a href="#" class="nav__search" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></a>
+        {explore}
       </div>
     </div>
   </div>
@@ -172,7 +172,7 @@ def page(key, title, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@600;700&family=Source+Serif+4:ital,wght@1,400&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
@@ -186,7 +186,7 @@ def page(key, title, body):
 {footer()}
 
 <div class="wf-tag" aria-hidden="true">Wireframe mock-up</div>
-<script src="main.js?v=4" defer></script>
+<script src="main.js?v=5" defer></script>
 </body>
 </html>
 '''
