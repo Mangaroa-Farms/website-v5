@@ -516,3 +516,37 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 video.hero__img { background: #1f2a22; }
 @media (max-width: 1100px) { .cards5 { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 700px) { .cards5 { grid-template-columns: 1fr 1fr; } }
+
+/* Round 3: announce button · centered drop-in · impact photo cards · village bg · life-here · wide band */
+.announce { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.announce__text { color: var(--butter); font-size: 14px; }
+.announce__btn { display: inline-block; background: var(--butter); color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; padding: 4px 14px; border-radius: 999px; }
+.announce__btn:hover { background: #fff; }
+
+@media (min-width: 1101px) {
+  .crow--center .crow__row { padding-left: 0; overflow: visible; justify-content: center; }
+  .crow--center .crow__row .card35 { flex: 0 1 calc((min(100vw, 1440px) - 2 * var(--pad-x) - 36px) / 4); }
+  .crow--center .wrap h2 { text-align: center; }
+}
+
+.impact__stats--cards { gap: 24px; }
+.stat--card { position: relative; border-radius: 12px; overflow: hidden; background-size: cover; background-position: center; min-height: 340px; display: flex; align-items: flex-end; text-align: left; }
+.stat--card .stat__inner { position: relative; width: 100%; padding: 28px 24px; background: linear-gradient(180deg, rgba(20,25,20,0) 0%, rgba(20,25,20,.72) 55%, rgba(20,25,20,.82) 100%); color: #fff; }
+.stat--card .stat__num { font-size: 56px; line-height: 62px; }
+.stat--card p + p { font-size: 16px; line-height: 24px; }
+@media (max-width: 900px) { .stat--card { min-height: 240px; } .stat--card .stat__num { font-size: 42px; line-height: 48px; } }
+
+.village--bg { background: linear-gradient(rgba(26,42,31,.88), rgba(26,42,31,.88)), url('images/p/d5b2412f85.jpg') center/cover no-repeat; }
+
+.lifehere { background: var(--stone); padding: 104px 0; }
+.lifehere__body { max-width: 760px; margin: 20px 0 24px; }
+@media (max-width: 900px) { .lifehere { padding: 64px 0; } }
+
+.wideband { line-height: 0; }
+.wideband img { width: 100%; height: 480px; object-fit: cover; }
+@media (max-width: 900px) { .wideband img { height: 260px; } }
+
+.biome__link { color: #fff; font-size: 17px; }
+
+.newsletter--embed { background: var(--cream-2); padding: 72px 0; }
+.newsletter--embed #mf-newsletter-root a { font-weight: 600; }
