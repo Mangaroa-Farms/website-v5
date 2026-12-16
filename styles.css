@@ -550,3 +550,15 @@ video.hero__img { background: #1f2a22; }
 
 .newsletter--embed { background: var(--cream-2); padding: 72px 0; }
 .newsletter--embed #mf-newsletter-root a { font-weight: 600; }
+
+/* Intro two-column + five doors (Figma circled layout) */
+.introdoors { padding: 112px 0 104px; }
+.intro2col { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
+.intro2col .h-section { margin-top: 14px; }
+.intro2col__text { display: flex; flex-direction: column; gap: 20px; }
+.introdoors__cards { margin-top: 72px; }
+@media (max-width: 900px) {
+  .introdoors { padding: 64px 0 72px; }
+  .intro2col { grid-template-columns: 1fr; gap: 24px; }
+  .introdoors__cards { margin-top: 40px; }
+}

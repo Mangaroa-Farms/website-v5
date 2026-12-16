@@ -167,7 +167,7 @@ def page(key, title, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@600;700&family=Source+Serif+4:ital,wght@1,400&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
@@ -181,7 +181,7 @@ def page(key, title, body):
 {footer()}
 
 <div class="wf-tag" aria-hidden="true">Wireframe mock-up</div>
-<script src="main.js?v=7" defer></script>
+<script src="main.js?v=8" defer></script>
 </body>
 </html>
 '''
@@ -555,7 +555,7 @@ def update_home():
 
 '''
     s = re.sub(r'(<!-- 03 Purpose photo · scrolling banner -->\n)?<section class="banner".*?</section>\n\n', "", s, flags=re.S)
-    s = re.sub(r'<!-- 03 Always on · Drop in any day -->\n<section class="(dropin|crow)".*?</section>',
+    s = re.sub(r'<!-- 03 Always on · Drop in any day -->\n<section class="(dropin|crow)[^"]*".*?</section>',
                banner + "<!-- 03 Always on · Drop in any day -->\n" + drop, s, flags=re.S)
     # homepage links into the new pages
     for old, new in [('<a href="#" class="link-arrow">See shop hours →</a>', '<a href="visit-us.html" class="link-arrow">See shop hours →</a>'),
