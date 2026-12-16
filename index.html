@@ -13,28 +13,21 @@
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
-
-<!-- 00 Top bar & menu -->
 <header class="site-header">
-  <div class="announce">
-    <a href="#" class="announce__link">Pick Your Own is back in December →</a>
-  </div>
+  <div class="announce"><a href="farm.html#pick-your-own" class="announce__link">Pick Your Own is back in December →</a></div>
   <div class="nav">
     <div class="wrap nav__inner">
-      <a href="#" class="nav__logo"><img src="images/mangaroa-logo.png" alt="Mangaroa Farms" width="152" height="66"></a>
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
+      <a href="index.html" class="nav__logo"><img src="images/mangaroa-logo.png" alt="Mangaroa Farms home" width="152" height="66"></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
       <nav class="nav__links" id="primary-nav" aria-label="Main">
-        <a href="#">Purpose</a>
-        <a href="#">Farm</a>
-        <a href="#">Learn</a>
-        <a href="#">Life</a>
-        <a href="#">Explore</a>
+        <a href="purpose.html">Purpose</a><a href="farm.html">Farm</a><a href="learn.html">Learn</a><a href="life.html">Life</a><div class="nav__drop">
+          <button type="button" class="nav__drop-btn" aria-expanded="false" aria-controls="explore-menu">Explore <span aria-hidden="true">▾</span></button>
+          <div class="nav__drop-menu" id="explore-menu"><a href="visit-us.html"><strong>Visit us</strong><span>Hours, directions and the Farm Loop</span></a><a href="stay.html"><strong>Stay with us</strong><span>Woodcote Lodge and retreat stays</span></a><a href="book-your-event.html"><strong>Book your event</strong><span>Weddings, workshops and venue hire</span></a><a href="volunteer.html"><strong>Volunteer</strong><span>Planting days and Mahi Exchange</span></a><a href="order-meat.html"><strong>Order meat online</strong><span>Beef and lamb, pickup or delivery</span></a><a href="stories.html"><strong>Stories</strong><span>News and recipes from the valley</span></a></div>
+        </div>
       </nav>
       <div class="nav__actions">
         <a href="#" class="nav__search">Search</a>
-        <a href="#" class="btn btn--green">Plan your visit</a>
+        <a href="visit-us.html" class="btn btn--green">Plan your visit</a>
       </div>
     </div>
   </div>
@@ -54,7 +47,7 @@
     <h1 class="hero__title">Growing a place where people and nature thrive together.</h1>
     <p class="hero__lede">We're exploring what it means to live in deeper relationship with the land and one another, through community resilience, education and wellbeing.</p>
     <div class="hero__ctas">
-      <a href="#" class="btn btn--white">Visit us</a>
+      <a href="visit-us.html" class="btn btn--white">Visit us</a>
       <a href="#newsletter" class="btn btn--outline-light">Subscribe to newsletter</a>
     </div>
     <div class="hero__follow">
@@ -89,7 +82,7 @@
         <div class="card4__img"><img src="images/card-farm-shop.jpg" alt="Fresh produce on display at the Kete Kai farm shop" loading="lazy"></div>
         <h3>Visit the Farm Shop</h3>
         <p>Kete Kai is open seven days, with veges from our market garden and fresh food from 101 local suppliers.</p>
-        <a href="#" class="link-arrow">See shop hours →</a>
+        <a href="visit-us.html" class="link-arrow">See shop hours →</a>
       </article>
       <article class="card4">
         <div class="card4__img"><img src="images/card-events.jpg" alt="People gathered at a Mangaroa event" loading="lazy"></div>
@@ -120,33 +113,39 @@
     <p class="eyebrow eyebrow--green">Our purpose</p>
     <h2 class="h-section">Community resilience, education &amp; wellbeing</h2>
     <p class="body-lg">Rooted in a working regenerative farm in Te Awa Kairangi, our charitable work brings together ecological restoration, food growing and education. Around it, a neighbourhood of families, makers and growers is building a more resilient future.</p>
-    <div class="btn-row"><a href="#" class="btn btn--outline">Our purpose</a></div>
+    <div class="btn-row"><a href="purpose.html" class="btn btn--outline">Our purpose</a></div>
   </div>
 </section>
 
+<!-- 03 Purpose photo · scrolling banner -->
+<section class="banner" data-banner aria-roledescription="carousel" aria-label="Photos of the farm">
+  <div class="banner__track">
+    <img src="images/p/aeb70019fa.jpg" alt="Frosty morning over the Mangaroa River and paddocks">
+    <img src="images/p/6f27faf9cc.jpg" alt="" loading="lazy">
+    <img src="images/p/4756d3cde4.jpg" alt="" loading="lazy">
+    <img src="images/p/6c79a0aaa8.jpg" alt="" loading="lazy">
+  </div>
+  <button type="button" class="banner__arrow banner__arrow--prev" aria-label="Previous photo">←</button>
+  <button type="button" class="banner__arrow banner__arrow--next" aria-label="Next photo">→</button>
+  <div class="banner__dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
+</section>
+
 <!-- 03 Always on · Drop in any day -->
-<section class="dropin">
+<section class="crow" id="drop-in" style="background:#fff">
   <div class="wrap"><h2 class="h-section">Drop in any day</h2></div>
-  <div class="dropin__row" tabindex="0" aria-label="Things to do any day, scroll sideways for more">
-    <article class="panel" style="--bg:url(images/panel-pyo.jpg)">
-      <h3>Pick your own veges</h3>
-      <p>$20, fill a crate, any day the farm shop is open. Bring the family.</p>
-      <a href="#" class="btn btn--outline-light">Learn more</a>
-    </article>
-    <article class="panel" style="--bg:url(images/panel-farm-shop.jpg)">
-      <h3>Kete Kai Farm Shop</h3>
-      <p>Organically grown produce from the market gardens right next door, beef and lamb regeneratively raised on the surrounding pastures, and a selection of local and artisan goods.</p>
-      <a href="#" class="btn btn--outline-light">Learn more</a>
-    </article>
-    <article class="panel" style="--bg:url(images/panel-disc-golf.jpg)">
-      <h3>Disc golf</h3>
-      <p>Play our world-class disc golf course on the farm, from beginners to advanced. Play free with every $20 spent at the farm shop across the road.</p>
-      <a href="#" class="btn btn--outline-light">Learn more</a>
-    </article>
-    <article class="panel" style="--bg:url(images/panel-forage.jpg)">
-      <h3>Fruit &amp; Forage Trail</h3>
-      <p>Walk from the Farm Shop, across the paddocks and onto our loop trail, with fruit, nuts and herbs to reach out and harvest along the way.</p>
-      <a href="#" class="btn btn--outline-light">Learn more</a>
+  <div class="crow__row" tabindex="0" aria-label="Drop in any day, scroll sideways for more">
+    <article class="card35">
+      <div class="card35__img"><img src="images/panel-pyo.jpg" alt="" loading="lazy"></div>
+      <div class="card35__body"><h3>Pick your own veges</h3><p>$20, fill a crate, any day the farm shop is open. Bring the family.</p><a href="#" class="card35__link">Learn more →</a></div>
+    </article><article class="card35">
+      <div class="card35__img"><img src="images/panel-farm-shop.jpg" alt="" loading="lazy"></div>
+      <div class="card35__body"><h3>Kete Kai Farm Shop</h3><p>Organically grown produce from the market gardens right next door, beef and lamb regeneratively raised on the surrounding pastures, and a selection of local and artisan goods.</p><a href="#" class="card35__link">Learn more →</a></div>
+    </article><article class="card35">
+      <div class="card35__img"><img src="images/panel-disc-golf.jpg" alt="" loading="lazy"></div>
+      <div class="card35__body"><h3>Disc golf</h3><p>Play our world-class disc golf course on the farm, from beginners to advanced. Play free with every $20 spent at the farm shop across the road.</p><a href="#" class="card35__link">Learn more →</a></div>
+    </article><article class="card35">
+      <div class="card35__img"><img src="images/panel-forage.jpg" alt="" loading="lazy"></div>
+      <div class="card35__body"><h3>Fruit &amp; Forage Trail</h3><p>Walk from the Farm Shop, across the paddocks and onto our loop trail, with fruit, nuts and herbs to reach out and harvest along the way.</p><a href="#" class="card35__link">Learn more →</a></div>
     </article>
   </div>
 </section>
@@ -248,7 +247,7 @@
     <div class="stat"><p class="stat__num" data-count="10067">10,067</p><p>people through the gate at events and workshops since April 2024</p></div>
     <div class="stat"><p class="stat__num" data-count="263" data-suffix=" kg">263 kg</p><p>of surplus kai donated to Ōrongomai Marae since April 2025</p></div>
   </div>
-  <a href="#" class="btn btn--outline-cream">See our impact</a>
+  <a href="purpose.html#impact" class="btn btn--outline-cream">See our impact</a>
 </section>
 
 <!-- 03e Themes ticker -->
@@ -298,7 +297,7 @@
       <h2 class="h-section h-56">Our village is growing</h2>
       <p class="body-lg">As our community expands, there are more opportunities to call Mangaroa home. Come and see what life is like for the families, growers and makers who already live here.</p>
     </div>
-    <a href="#" class="btn btn--gold">Life at Mangaroa</a>
+    <a href="life.html" class="btn btn--gold">Life at Mangaroa</a>
   </div>
 </section>
 
@@ -306,7 +305,7 @@
 <section class="stories">
   <div class="wrap stories__head">
     <h2 class="h-section h-56">Stories from the valley.</h2>
-    <a href="https://mangaroa.org/blogs/stories" class="link-underline">Read all stories</a>
+    <a href="stories.html" class="link-underline">Read all stories</a>
   </div>
   <div class="marquee" data-marquee data-speed="40" data-drag aria-label="Stories, drag or swipe to see more">
     <div class="marquee__track">
@@ -365,7 +364,7 @@
     <div class="faq__left">
       <h2 class="h-section h-56">Common questions</h2>
       <p class="body-lg">Email welcome@mangaroa.org for more information.</p>
-      <a href="https://mangaroa.org/contact" class="link-underline link-underline--bold">Contact us →</a>
+      <a href="contact.html" class="link-underline link-underline--bold">Contact us →</a>
     </div>
     <div class="faq__list">
       <div class="qa is-open">
@@ -413,8 +412,8 @@
             <button type="submit">Subscribe</button>
           </form>
           <div class="footer__socials">
-            <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="4" stroke="#fff" stroke-width="1.35"/><circle cx="9" cy="9" r="3" stroke="#fff" stroke-width="1.35"/><circle cx="13.2" cy="4.8" r=".7" fill="#fff"/></svg></a>
-            <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M12 3h-1.8A2.7 2.7 0 0 0 7.5 5.7V8H5.6v2.4h1.9V16h2.4v-5.6h1.9L12.2 8H9.9V6.1c0-.4.3-.7.7-.7H12z" stroke="#fff" stroke-width="1.35" stroke-linejoin="round"/></svg></a>
+            <a href="https://www.instagram.com/mangaroafarms/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="4" stroke="#fff" stroke-width="1.35"/><circle cx="9" cy="9" r="3" stroke="#fff" stroke-width="1.35"/><circle cx="13.2" cy="4.8" r=".7" fill="#fff"/></svg></a>
+            <a href="https://www.facebook.com/mangaroafarms" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M12 3h-1.8A2.7 2.7 0 0 0 7.5 5.7V8H5.6v2.4h1.9V16h2.4v-5.6h1.9L12.2 8H9.9V6.1c0-.4.3-.7.7-.7H12z" stroke="#fff" stroke-width="1.35" stroke-linejoin="round"/></svg></a>
             <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="2.5" stroke="#fff" stroke-width="1.35"/><path d="M6 8v5M6 5.6v.1M9 13V8m0 2.4c0-1.4 1-2.4 2-2.4s1.8.7 1.8 2V13" stroke="#fff" stroke-width="1.35" stroke-linecap="round"/></svg></a>
           </div>
         </div>
@@ -424,12 +423,7 @@
           <p>Mon–Fri 11am–5pm · Sat 9am–5pm<br>Sun 10am–5pm · Honesty fridge 24/7</p>
         </div>
       </div>
-      <div class="footer__cols">
-        <div><p class="footer__h">VISIT</p><ul><li><a href="#">What's on</a></li><li><a href="#">Pick Your Own</a></li><li><a href="#">Farm Loop &amp; maps</a></li><li><a href="#">Tours</a></li><li><a href="#">Stay</a></li><li><a href="#">Venue hire</a></li></ul></div>
-        <div><p class="footer__h">SHOP</p><ul><li><a href="#">Farm Shop</a></li><li><a href="#">Online meat</a></li><li><a href="#">Gift cards</a></li></ul></div>
-        <div><p class="footer__h">GET INVOLVED</p><ul><li><a href="#">Volunteer</a></li><li><a href="#">Earth School</a></li><li><a href="#">Mahi Exchange</a></li><li><a href="#">Creator Exchange</a></li><li><a href="#newsletter">Newsletter</a></li></ul></div>
-        <div><p class="footer__h">ABOUT</p><ul><li><a href="#">Our story</a></li><li><a href="#">Impact</a></li><li><a href="#">Stories</a></li><li><a href="#">Recipes</a></li><li><a href="#">Life at Mangaroa</a></li><li><a href="#">Media</a></li><li><a href="#">Jobs</a></li><li><a href="#">Contact</a></li></ul></div>
-      </div>
+      <div class="footer__cols footer__cols--5"><div><p class="footer__h">PURPOSE</p><ul><li><a href="purpose.html#about">About us</a></li><li><a href="purpose.html#people">People</a></li><li><a href="purpose.html#impact">Impact</a></li><li><a href="https://biometrust.org" target="_blank" rel="noopener">Biome Trust ↗</a></li><li><a href="https://maearth.nz" target="_blank" rel="noopener">Ma Earth projects ↗</a></li></ul></div><div><p class="footer__h">FARM</p><ul><li><a href="farm.html#market-garden">Market garden</a></li><li><a href="farm.html">Farm</a></li><li><a href="farm.html#reforestation">Reforestation</a></li><li><a href="farm.html#predator-free">Predator Free</a></li><li><a href="farm.html#mrv">MRV</a></li><li><a href="farm.html#water">Water</a></li><li><a href="volunteer.html">Volunteer</a></li></ul></div><div><p class="footer__h">LEARN</p><ul><li><a href="learn.html#earth-school">Earth School</a></li><li><a href="learn.html#workshops">Education workshops</a></li><li><a href="learn.html#blog">Education blog</a></li><li><a href="learn.html#worldschool">Worldschool</a></li></ul></div><div><p class="footer__h">LIFE</p><ul><li><a href="life.html">Life in the valley</a></li><li><a href="life.html#network">Network of organisations</a></li><li><a href="life.html#things-to-do">Things to do</a></li><li><a href="volunteer.html">Volunteer</a></li></ul></div><div><p class="footer__h">EXPLORE</p><ul><li><a href="visit-us.html">Visit us</a></li><li><a href="stay.html">Stay with us</a></li><li><a href="book-your-event.html">Book your event</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="order-meat.html">Order meat online</a></li><li><a href="stories.html">Stories</a></li><li><a href="contact.html">Contact</a></li></ul></div></div>
     </div>
     <div class="footer__bottom">
       <div>

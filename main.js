@@ -162,3 +162,32 @@
     f.addEventListener('submit', function (e) { e.preventDefault(); });
   });
 })();
+
+// v5 multi-page additions: Explore dropdown (tap/keyboard) and the homepage banner.
+(function () {
+  document.querySelectorAll('.nav__drop').forEach(function (d) {
+    var b = d.querySelector('.nav__drop-btn');
+    b.addEventListener('click', function () {
+      var open = d.classList.toggle('is-open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) { if (!d.contains(e.target)) { d.classList.remove('is-open'); b.setAttribute('aria-expanded', 'false'); } });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { d.classList.remove('is-open'); b.setAttribute('aria-expanded', 'false'); b.focus(); } });
+  });
+
+  document.querySelectorAll('[data-banner]').forEach(function (el) {
+    var track = el.querySelector('.banner__track');
+    var n = track.children.length, i = 0;
+    var dots = el.querySelectorAll('.banner__dots i');
+    function go(k) {
+      i = (k + n) % n;
+      track.style.transform = 'translateX(' + (-100 * i) + '%)';
+      dots.forEach(function (d, j) { d.classList.toggle('is-on', j === i); });
+    }
+    el.querySelector('.banner__arrow--prev').addEventListener('click', function () { go(i - 1); });
+    el.querySelector('.banner__arrow--next').addEventListener('click', function () { go(i + 1); });
+    var x0 = null;
+    el.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  });
+})();
