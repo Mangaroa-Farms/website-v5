@@ -78,7 +78,7 @@ def header(active):
         </div>'''
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="announce"><a href="farm.html#pick-your-own" class="announce__link">Pick Your Own is back in December →</a></div>
+  <div class="announce"><span class="announce__text">Pick Your Own is now open seven days a week during shop hours</span><a href="https://visit.mangaroa.org" class="announce__btn" target="_blank" rel="noopener">Visit us</a></div>
   <div class="nav">
     <div class="wrap nav__inner">
       <a href="index.html" class="nav__logo"><img src="images/mangaroa-logo.png" alt="Mangaroa Farms home" width="152" height="66"></a>
@@ -147,18 +147,13 @@ def footer():
   </div>
 </footer>'''
 
-NEWSLETTER = '''<section class="newsletter" id="newsletter">
-  <div class="wrap newsletter__inner">
-    <div>
-      <p class="eyebrow eyebrow--white">Stay close</p>
-      <h2 class="newsletter__title">Farm news, what's in season and ways to get involved.</h2>
-    </div>
-    <form class="newsletter__form" data-mock-form>
-      <label class="sr-only" for="nl-email">Your email</label>
-      <input id="nl-email" type="email" placeholder="Your email" autocomplete="email">
-      <button type="submit" class="btn btn--gold">Sign up</button>
-    </form>
+# Standard estate signup — embeds.mangaroa.org/newsletter.js (crm relay + Klaviyo + Turnstile).
+# Fallback link stays visible until the embed renders (same SEO-hardened pattern as the live estate).
+NEWSLETTER = '''<section class="newsletter newsletter--embed" id="newsletter">
+  <div class="wrap">
+    <div id="mf-newsletter-root" style="min-height:300px"><a href="https://mangaroa.org/newsletter">Subscribe to the Mangaroa Farms newsletter</a></div>
   </div>
+  <script src="https://embeds.mangaroa.org/newsletter.js" defer></script>
 </section>'''
 
 def page(key, title, body):
@@ -172,7 +167,7 @@ def page(key, title, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@600;700&family=Source+Serif+4:ital,wght@1,400&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
@@ -186,7 +181,7 @@ def page(key, title, body):
 {footer()}
 
 <div class="wf-tag" aria-hidden="true">Wireframe mock-up</div>
-<script src="main.js?v=6" defer></script>
+<script src="main.js?v=7" defer></script>
 </body>
 </html>
 '''
@@ -541,10 +536,10 @@ def update_home():
         ("panel-pyo", "Pick your own veges", "$20, fill a crate, any day the farm shop is open. Bring the family.", "Learn more"),
         ("panel-farm-shop", "Kete Kai Farm Shop", "Organically grown produce from the market gardens right next door, beef and lamb regeneratively raised on the surrounding pastures, and a selection of local and artisan goods.", "Learn more"),
         ("panel-disc-golf", "Disc golf", "Play our world-class disc golf course on the farm, from beginners to advanced. Play free with every $20 spent at the farm shop across the road.", "Learn more"),
-        ("panel-forage", "Fruit & Forage Trail", "Walk from the Farm Shop, across the paddocks and onto our loop trail, with fruit, nuts and herbs to reach out and harvest along the way.", "Learn more")])
+        ("panel-forage", "Walk the Farm Loop", "Follow the Fruit & Forage loop from the Farm Shop, across the paddocks and around the farm, with fruit, nuts and herbs to reach out and harvest along the way.", "Learn more")])
     for k in ["panel-pyo", "panel-farm-shop", "panel-disc-golf", "panel-forage"]:
         drop = drop.replace(f"images/p/{k}.jpg", f"images/{k}.jpg")
-    drop = drop.replace('<section class="crow"', '<section class="crow" id="drop-in"')
+    drop = drop.replace('<section class="crow"', '<section class="crow crow--center" id="drop-in"')
     banner = '''<!-- 03 Purpose photo · scrolling banner -->
 <section class="banner" data-banner aria-roledescription="carousel" aria-label="Photos of the farm">
   <div class="banner__track">

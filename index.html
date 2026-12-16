@@ -8,13 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@600;700&family=Source+Serif+4:ital,wght@1,400&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="announce"><a href="farm.html#pick-your-own" class="announce__link">Pick Your Own is back in December →</a></div>
+  <div class="announce"><span class="announce__text">Pick Your Own is now open seven days a week during shop hours</span><a href="https://visit.mangaroa.org" class="announce__btn" target="_blank" rel="noopener">Visit us</a></div>
   <div class="nav">
     <div class="wrap nav__inner">
       <a href="index.html" class="nav__logo"><img src="images/mangaroa-logo.png" alt="Mangaroa Farms home" width="152" height="66"></a>
@@ -139,7 +139,7 @@
 </section>
 
 <!-- 03 Always on · Drop in any day -->
-<section class="crow" id="drop-in" style="background:#fff">
+<section class="crow crow--center" id="drop-in" style="background:#fff">
   <div class="wrap"><h2 class="h-section">Drop in any day</h2></div>
   <div class="crow__row" tabindex="0" aria-label="Drop in any day, scroll sideways for more">
     <article class="card35">
@@ -153,7 +153,7 @@
       <div class="card35__body"><h3>Disc golf</h3><p>Play our world-class disc golf course on the farm, from beginners to advanced. Play free with every $20 spent at the farm shop across the road.</p><a href="#" class="card35__link">Learn more →</a></div>
     </article><article class="card35">
       <div class="card35__img"><img src="images/panel-forage.jpg" alt="" loading="lazy"></div>
-      <div class="card35__body"><h3>Fruit &amp; Forage Trail</h3><p>Walk from the Farm Shop, across the paddocks and onto our loop trail, with fruit, nuts and herbs to reach out and harvest along the way.</p><a href="#" class="card35__link">Learn more →</a></div>
+      <div class="card35__body"><h3>Walk the Farm Loop</h3><p>Follow the Fruit &amp; Forage loop from the Farm Shop, across the paddocks and around the farm, with fruit, nuts and herbs to reach out and harvest along the way.</p><a href="#" class="card35__link">Learn more →</a></div>
     </article>
   </div>
 </section>
@@ -237,11 +237,10 @@
 <section class="split split--img-left">
   <div class="split__img"><img src="images/split-community.jpg" alt="Volunteers working on the land" loading="lazy"></div>
   <div class="split__text">
-    <h2 class="h-section">Connecting people to nature</h2>
+    <h2 class="h-section">Get your hands in the soil</h2>
     <p class="body-lg">We regularly run volunteer days, from tree planting to weeding and garden work. Check out the ways you can get involved.</p>
     <div class="btn-row">
-      <a href="https://events.mangaroa.org/" class="btn btn--green">Get involved</a>
-      <a href="https://mangaroa.org/newsletter" class="btn btn--outline">Join the community</a>
+      <a href="volunteer.html" class="btn btn--green">Register your interest</a>
     </div>
   </div>
 </section>
@@ -249,11 +248,11 @@
 <!-- 03d Impact banner -->
 <section class="impact">
   <h2 class="h-section">Our impact so far</h2>
-  <div class="impact__stats">
-    <div class="stat"><p class="stat__num" data-count="8546">8,546</p><p>native trees planted in the year to March 2026</p></div>
-    <div class="stat"><p class="stat__num" data-count="1410">1,410</p><p>invasive animals removed from the whenua since 2019</p></div>
-    <div class="stat"><p class="stat__num" data-count="10067">10,067</p><p>people through the gate at events and workshops since April 2024</p></div>
-    <div class="stat"><p class="stat__num" data-count="263" data-suffix=" kg">263 kg</p><p>of surplus kai donated to Ōrongomai Marae since April 2025</p></div>
+  <div class="impact__stats impact__stats--cards">
+    <div class="stat stat--card" style="background-image:url('https://impact.mangaroa.org/img/mangaroa-winter-residency-silvopasture-5965.jpg')"><div class="stat__inner"><p class="stat__num" data-count="8546">8,546</p><p>native trees planted in the year to March 2026</p></div></div>
+    <div class="stat stat--card" style="background-image:url('https://impact.mangaroa.org/img/mangaroa-winter-pest-atttrap-6367.jpg')"><div class="stat__inner"><p class="stat__num" data-count="1410">1,410</p><p>invasive animals removed from the whenua since 2019</p></div></div>
+    <div class="stat stat--card" style="background-image:url('https://impact.mangaroa.org/img/harvest-fest.jpg')"><div class="stat__inner"><p class="stat__num" data-count="10067">10,067</p><p>people through the gate at events and workshops since April 2024</p></div></div>
+    <div class="stat stat--card" style="background-image:url('https://impact.mangaroa.org/img/carrot-harvest.jpg')"><div class="stat__inner"><p class="stat__num" data-count="263" data-suffix=" kg">263 kg</p><p>of surplus kai donated to Ōrongomai Marae since April 2025</p></div></div>
   </div>
   <a href="purpose.html#impact" class="btn btn--outline-cream">See our impact</a>
 </section>
@@ -266,15 +265,11 @@
 </div>
 
 <!-- 03 Purpose · Statement -->
-<section class="statement">
-  <p>We don't have it all worked out. Every year we publish what we tried, what we measured and what we still can't answer.</p>
-</section>
-
 <!-- 03g Impact projects · Ma Earth feed -->
 <section class="stories projects">
   <div class="wrap head-row">
     <div><p class="eyebrow eyebrow--green">Our impact areas</p><h2 class="h-section">Explore our impact projects</h2>
-    <p class="body-lg" style="max-width:640px;margin-top:16px">We share how each project is going on Ma Earth, where you can follow along and back the work directly.</p></div>
+    <p class="body-lg" style="max-width:640px;margin-top:16px">We share how each project is going on <a href="https://maearth.nz" target="_blank" rel="noopener" class="link-underline">Ma Earth</a>, where you can follow along and back the work directly.</p></div>
     <a href="https://maearth.nz" target="_blank" rel="noopener" class="link-underline">See all projects on Ma Earth →</a>
   </div>
   <div class="marquee" data-marquee data-speed="40" data-drag aria-label="Ma Earth projects"><div class="marquee__track"><article class="pcard"><img src="images/p/4756d3cde4.jpg" alt="" loading="lazy"><div class="pcard__body"><p class="eyebrow eyebrow--green">Ma Earth project</p><h3>Native Forest Regeneration in Te Awa Kairangi</h3><a href="https://maearth.nz" target="_blank" rel="noopener" class="link-underline">Follow the project →</a></div></article><article class="pcard"><img src="images/p/6f27faf9cc.jpg" alt="" loading="lazy"><div class="pcard__body"><p class="eyebrow eyebrow--green">Ma Earth project</p><h3>Riparian River Planting: Restoring the Mangaroa River Corridor</h3><a href="https://maearth.nz" target="_blank" rel="noopener" class="link-underline">Follow the project →</a></div></article><article class="pcard"><img src="images/p/76aa955aff.jpg" alt="" loading="lazy"><div class="pcard__body"><p class="eyebrow eyebrow--green">Ma Earth project</p><h3>Predator Free Mangaroa</h3><a href="https://maearth.nz" target="_blank" rel="noopener" class="link-underline">Follow the project →</a></div></article><article class="pcard"><img src="images/p/7ac946ca21.jpg" alt="" loading="lazy"><div class="pcard__body"><p class="eyebrow eyebrow--green">Ma Earth project</p><h3>Fruit &amp; Forage Walking Trail</h3><a href="https://maearth.nz" target="_blank" rel="noopener" class="link-underline">Follow the project →</a></div></article><article class="pcard"><img src="images/p/3dc7470854.jpg" alt="" loading="lazy"><div class="pcard__body"><p class="eyebrow eyebrow--green">Ma Earth project</p><h3>Permaculture Orchard at Mangaroa Farms</h3><a href="https://maearth.nz" target="_blank" rel="noopener" class="link-underline">Follow the project →</a></div></article><article class="pcard"><img src="images/p/db008feaaf.jpg" alt="" loading="lazy"><div class="pcard__body"><p class="eyebrow eyebrow--green">Ma Earth project</p><h3>Community Food Hub: Pick Your Own at Mangaroa Farms</h3><a href="https://maearth.nz" target="_blank" rel="noopener" class="link-underline">Follow the project →</a></div></article></div></div>
@@ -284,7 +279,8 @@
 <section class="split split--img-right">
   <div class="split__text">
     <h2 class="h-section">Restoring the<br> native forest</h2>
-    <p class="body-lg">Since 2019 we've removed 1,410 invasive animals from the whenua, giving native birds and seedlings room to return. Every year we plant thousands more native trees to protect the bush and stitch it back together.</p>
+    <p class="body-lg">Every year we plant thousands of native trees to protect the bush and stitch it back together, giving the ngahere room to recover.</p>
+    <p class="body-lg">We back the planting with our predator-free efforts: since 2019 we've removed 1,410 invasive animals — predators and browsers — from the whenua, so native birds and seedlings can return.</p>
     <div class="btn-row">
       <a href="#" class="btn btn--outline">Learn more</a>
       <a href="#" class="btn btn--outline">Get involved</a>
@@ -294,7 +290,7 @@
 </section>
 
 <!-- 06 Village · Our village is growing -->
-<section class="village">
+<section class="village village--bg">
   <div class="village__strip marquee" data-marquee data-speed="30" data-drag aria-label="Photos of life at Mangaroa, drag or swipe to see more">
     <div class="marquee__track">
       <img src="images/card-learning.jpg" alt="Children running through a puddle" loading="lazy">
@@ -312,17 +308,32 @@
   <div class="wrap village__body">
     <div class="village__text">
       <p class="eyebrow eyebrow--gold">Live in Mangaroa</p>
-      <h2 class="h-section h-56">Our village is growing</h2>
+      <h2 class="h-section h-56">Growing a regenerative neighbourhood</h2>
       <p class="body-lg">As our community expands, there are more opportunities to call Mangaroa home. Come and see what life is like for the families, growers and makers who already live here.</p>
     </div>
     <a href="life.html" class="btn btn--gold">Life at Mangaroa</a>
   </div>
 </section>
 
-<!-- 03f Learn on the farm · Split (image right) -->
+<!-- 06c Life here · from the KMD marketing page -->
+<section class="lifehere">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--green">A vibrant community</p>
+    <h2 class="h-section">Life here</h2>
+    <p class="body-lg lifehere__body">An established community of long-term residents lives and works around the farm. Families grow, learn and celebrate together, alongside entrepreneurs, makers and others bringing new ideas into practice.</p>
+    <a href="life.html" class="link-underline">Life at Mangaroa →</a>
+  </div>
+</section>
+
+<!-- 06d Wide banner · section break -->
+<section class="wideband">
+  <img src="images/p/ebe963b161.jpg" alt="Aerial view of the Mangaroa River winding through the valley" loading="lazy">
+</section>
+
+<!-- 03f Place-based learning · Split (image right) -->
 <section class="split split--img-right">
   <div class="split__text">
-    <h2 class="h-section">Learn on<br> the farm</h2>
+    <h2 class="h-section">Place-based<br> learning</h2>
     <p class="body-lg">Through children’s weekly programmes, worldschooling stays and practical land-based courses for young people and adults, we connect learning with the living world.</p>
     <div class="btn-row">
       <a href="learn.html" class="btn btn--outline">Visit Earth School</a>
@@ -337,7 +348,7 @@
   <div class="wrap">
     <div class="head-row">
       <div><p class="eyebrow eyebrow--gold">Held in trust</p><h2 class="h-section h-56">Embedded within Biome Trust</h2></div>
-      <a href="#" class="btn btn--cream">Visit Biome Trust</a>
+      <a href="https://biometrust.earth" target="_blank" rel="noopener" class="link-underline biome__link">Visit Biome Trust ↗</a>
     </div>
     <p class="body-lg biome__intro">Biome Trust Aotearoa is a philanthropic foundation for healthy land and thriving communities, and the parent charity for Mangaroa Farms. It provides funding, community partnerships and strategic guidance for the mission.</p>
     <div class="biome__photos">
@@ -407,10 +418,10 @@
 
 <!-- 08b Pasture to plate · Split (order online) -->
 <section class="split split--img-left">
-  <div class="split__img"><img src="images/p/eff2779965.jpg" alt="Cattle grazing on pasture at Mangaroa Farms" loading="lazy"></div>
+  <div class="split__img"><img src="https://meat.mangaroa.org/meat/food-lamb-ribs.jpg" alt="Mangaroa lamb ribs, cooked and plated" loading="lazy"></div>
   <div class="split__text">
-    <p class="eyebrow eyebrow--green">Order online</p>
-    <h2 class="h-section">Pasture to plate</h2>
+    <p class="eyebrow eyebrow--green">Pasture to plate</p>
+    <h2 class="h-section">Online meat deliveries</h2>
     <p class="body-lg">Regenerative beef and lamb, raised on our pastures in Whitemans Valley. Order online for pickup from the Farm Shop or delivery to your door.</p>
     <div class="btn-row"><a href="order-meat.html" class="btn btn--green">Order online</a><a href="order-meat.html" class="btn btn--outline">About our meat</a></div>
   </div>
@@ -440,18 +451,11 @@
 </section>
 
 <!-- 10a Newsletter band -->
-<section class="newsletter" id="newsletter">
-  <div class="wrap newsletter__inner">
-    <div>
-      <p class="eyebrow eyebrow--white">Stay close</p>
-      <h2 class="newsletter__title">Farm news, what's in season and ways to get involved.</h2>
-    </div>
-    <form class="newsletter__form" data-mock-form>
-      <label class="sr-only" for="nl-email">Your email</label>
-      <input id="nl-email" type="email" placeholder="Your email" autocomplete="email">
-      <button type="submit" class="btn btn--gold">Sign up</button>
-    </form>
+<section class="newsletter newsletter--embed" id="newsletter">
+  <div class="wrap">
+    <div id="mf-newsletter-root" style="min-height:300px"><a href="https://mangaroa.org/newsletter">Subscribe to the Mangaroa Farms newsletter</a></div>
   </div>
+  <script src="https://embeds.mangaroa.org/newsletter.js" defer></script>
 </section>
 
 </main>
@@ -495,6 +499,6 @@
 
 <div class="wf-tag" aria-hidden="true">Wireframe mock-up</div>
 
-<script src="main.js?v=6" defer></script>
+<script src="main.js?v=7" defer></script>
 </body>
 </html>

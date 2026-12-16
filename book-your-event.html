@@ -8,13 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@600;700&family=Source+Serif+4:ital,wght@1,400&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="announce"><a href="farm.html#pick-your-own" class="announce__link">Pick Your Own is back in December →</a></div>
+  <div class="announce"><span class="announce__text">Pick Your Own is now open seven days a week during shop hours</span><a href="https://visit.mangaroa.org" class="announce__btn" target="_blank" rel="noopener">Visit us</a></div>
   <div class="nav">
     <div class="wrap nav__inner">
       <a href="index.html" class="nav__logo"><img src="images/mangaroa-logo.png" alt="Mangaroa Farms home" width="152" height="66"></a>
@@ -86,18 +86,11 @@
     <div class="btn-row"><a href="visit-us.html#tours" class="btn btn--outline">Private tours</a></div>
   </div><div class="split__img"><img src="images/p/f836e321d4.jpg" alt="" loading="lazy"></div>
 </section>
-<section class="newsletter" id="newsletter">
-  <div class="wrap newsletter__inner">
-    <div>
-      <p class="eyebrow eyebrow--white">Stay close</p>
-      <h2 class="newsletter__title">Farm news, what's in season and ways to get involved.</h2>
-    </div>
-    <form class="newsletter__form" data-mock-form>
-      <label class="sr-only" for="nl-email">Your email</label>
-      <input id="nl-email" type="email" placeholder="Your email" autocomplete="email">
-      <button type="submit" class="btn btn--gold">Sign up</button>
-    </form>
+<section class="newsletter newsletter--embed" id="newsletter">
+  <div class="wrap">
+    <div id="mf-newsletter-root" style="min-height:300px"><a href="https://mangaroa.org/newsletter">Subscribe to the Mangaroa Farms newsletter</a></div>
   </div>
+  <script src="https://embeds.mangaroa.org/newsletter.js" defer></script>
 </section>
 </main>
 
@@ -138,6 +131,6 @@
 </footer>
 
 <div class="wf-tag" aria-hidden="true">Wireframe mock-up</div>
-<script src="main.js?v=6" defer></script>
+<script src="main.js?v=7" defer></script>
 </body>
 </html>
