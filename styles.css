@@ -574,3 +574,11 @@ video.hero__img { background: #1f2a22; }
 .crow--plain .card35:hover h3 a span { transform: translateX(3px); }
 .crow--plain .card35 h3 a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 .crow--plain .card35 p { color: #5d5b53; }
+
+/* Story and project cards: same plain look as the card rows */
+.scard, .pcard { border: 0; border-radius: 0; background: none; }
+.scard__text { padding: 20px 16px 0 0; }
+.pcard__body { padding: 20px 16px 0 0; }
+.scard h3, .pcard h3 { color: var(--green); }
+.scard p { color: #5d5b53; }
+.stories .marquee__track { gap: 16px; }
