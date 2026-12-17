@@ -582,3 +582,17 @@ video.hero__img { background: #1f2a22; }
 .scard h3, .pcard h3 { color: var(--green); }
 .scard p { color: #5d5b53; }
 .stories .marquee__track { gap: 16px; }
+
+/* Impact section: two buttons side by side */
+.impact__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.ticker[hidden] { display: none !important; }
+
+/* Brand palette 17 Dec: Cream (brand) #F2E3B1 for the announcement bar and the yellow buttons.
+   Gold #BB931B is now kept for status dots only. */
+:root { --butter: #f2e3b1; --gold: #bb931b; }
+.announce { background: var(--butter); }
+.announce__link { color: var(--green); }
+.btn--gold { background: var(--butter); border-color: var(--butter); color: var(--green); }
+.btn--gold:hover { background: #ead68f; border-color: #ead68f; }
+.footer__form button { background: var(--butter); color: var(--green); }
+.footer__form button:hover { background: #ead68f; }

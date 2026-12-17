@@ -38,6 +38,7 @@
       var first = originals[0];
       var firstClone = track.children[originals.length];
       period = firstClone.offsetLeft - first.offsetLeft;
+      if (period <= 0 || el.clientWidth === 0) return; // hidden or not laid out: nothing to loop
       // keep enough copies to cover the screen while looping
       while (track.scrollWidth < period + el.clientWidth + 50) {
         addClones();
@@ -101,7 +102,7 @@
       el.addEventListener('dragstart', function (e) { e.preventDefault(); });
     }
   }
-  document.querySelectorAll('[data-marquee]').forEach(function (el) { new Marquee(el); });
+  document.querySelectorAll('[data-marquee]').forEach(function (el) { if (!el.hidden) new Marquee(el); });
 
   /* ---------- Drop in any day row: mouse drag to scroll (touch scrolls natively) ---------- */
   var row = document.querySelector('.dropin__row');
