@@ -164,10 +164,11 @@ def page(key, title, body):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>{E(title)} · Mangaroa Farms wireframe v5</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌻</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@600;700&family=Source+Serif+4:ital,wght@1,400&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 
@@ -219,13 +220,21 @@ def split(side, h, title, body, buttons=(), eyebrow=None, sid=None, alt=""):
     inner = im + tx if side == "L" else tx + im
     return f'<section class="split split--img-{"left" if side == "L" else "right"}"{idattr}>\n  {inner}\n</section>'
 
-def cards(title, items, sid=None, bg="#fff"):
+def cards(title, items, sid=None, bg="#fff", plain=False):
     """3.5 visible, full bleed right, cream 4:5 cards, underlined arrow links."""
     cs = []
     for it in items:
         h, t, b = it[0], it[1], it[2]
         link = it[3] if len(it) > 3 else None
         l = ""
+        if plain:
+            u = href(link) if link in LINKS else (link or "#")
+            arrow = "↗" if u.startswith("http") else "→"
+            cs.append(f'''<article class="card35">
+      <a href="{E(u)}" class="card35__img"{ext(u)}><img src="{img(h)}" alt="" loading="lazy"></a>
+      <div class="card35__body"><h3><a href="{E(u)}"{ext(u)}>{E(t)} <span aria-hidden="true">{arrow}</span></a></h3><p>{E(b)}</p></div>
+    </article>''')
+            continue
         if link:
             u = href(link) if link in LINKS else "#"
             lab = link if link.endswith(("→", "↗")) else link + " →"
@@ -443,10 +452,10 @@ BUILD["life"] = ("Life at Mangaroa", [
     village(["b3e7544cea", "632ec78133", "addfa3b24d", "b68ef4b407", "8241e57e12", "9e76330b2c", "4ce657c669", "46de15f631", "d5b2412f85"]),
     logos(),
     cards("Things to do on the farm", [
-        ("b68ef4b407", "Pick your own veges", "$20, fill a crate, any day the farm shop is open. Bring the family.", "Learn more"),
+        ("b68ef4b407", "Pick your own veges", "$20, fill a crate, any day the farm shop is open. Bring the family.", "farm.html#pick-your-own"),
         ("f836e321d4", "Farm Loop Trail", "Walk the loop from the Farm Shop, across the paddocks and back. [Distance and time. Copy from Billy.]", "Learn more"),
-        ("d5b2412f85", "Disc golf", "Play our world-class disc golf course on the farm, from beginners to advanced. Play free with every $20 spent at the farm shop across the road.", "Learn more"),
-        ("3dc7470854", "Fruit & Forage Trail", "Walk from the Farm Shop, across the paddocks and onto our loop trail, with fruit, nuts and herbs to reach out and harvest along the way.", "Learn more")], sid="things-to-do"),
+        ("d5b2412f85", "Disc golf", "Play our world-class disc golf course on the farm, from beginners to advanced. Play free with every $20 spent at the farm shop across the road.", "life.html#things-to-do"),
+        ("3dc7470854", "Fruit & Forage Trail", "Walk from the Farm Shop, across the paddocks and onto our loop trail, with fruit, nuts and herbs to reach out and harvest along the way.", "life.html#things-to-do")], sid="things-to-do"),
     split("L", "9e76330b2c", "Join the regeneration", "We regularly run volunteer days, from tree planting to weeding and garden work. Check out the ways you can get involved.", ["Get involved", "Join the community"]),
 ])
 
@@ -527,6 +536,8 @@ BUILD["contact"] = ("Contact", [
 ])
 
 # ---------- Homepage: swap in shared header/footer, new cards, banner ----------
+FAV = '<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌻</text></svg>">'
+
 def update_home():
     p = os.path.join(ROOT, "index.html")
     s = open(p, encoding="utf-8").read()
@@ -534,12 +545,12 @@ def update_home():
     s = re.sub(r'<footer class="footer">.*?</footer>', footer(), s, flags=re.S)
     drop = cards("Drop in any day", [
         ("panel-pyo", "Pick your own veges", "$20, fill a crate, any day the farm shop is open. Bring the family.", "Learn more"),
-        ("panel-farm-shop", "Kete Kai Farm Shop", "Organically grown produce from the market gardens right next door, beef and lamb regeneratively raised on the surrounding pastures, and a selection of local and artisan goods.", "Learn more"),
+        ("panel-farm-shop", "Kete Kai Farm Shop", "Organically grown produce from the market gardens right next door, beef and lamb regeneratively raised on the surrounding pastures, and a selection of local and artisan goods.", "visit-us.html"),
         ("panel-disc-golf", "Disc golf", "Play our world-class disc golf course on the farm, from beginners to advanced. Play free with every $20 spent at the farm shop across the road.", "Learn more"),
-        ("panel-forage", "Walk the Farm Loop", "Follow the Fruit & Forage loop from the Farm Shop, across the paddocks and around the farm, with fruit, nuts and herbs to reach out and harvest along the way.", "Learn more")])
+        ("panel-forage", "Walk the Farm Loop", "Follow the Fruit & Forage loop from the Farm Shop, across the paddocks and around the farm, with fruit, nuts and herbs to reach out and harvest along the way.", "Learn more")], plain=True)
     for k in ["panel-pyo", "panel-farm-shop", "panel-disc-golf", "panel-forage"]:
         drop = drop.replace(f"images/p/{k}.jpg", f"images/{k}.jpg")
-    drop = drop.replace('<section class="crow"', '<section class="crow crow--center" id="drop-in"')
+    drop = drop.replace('<section class="crow"', '<section class="crow crow--center crow--plain" id="drop-in"')
     banner = '''<!-- 03 Purpose photo · scrolling banner -->
 <section class="banner" data-banner aria-roledescription="carousel" aria-label="Photos of the farm">
   <div class="banner__track">
@@ -566,6 +577,8 @@ def update_home():
         s = s.replace(old, new)
     s = s.replace('<a href="https://mangaroa.org/contact" class="link-underline link-underline--bold">Contact us →</a>', '<a href="contact.html" class="link-underline link-underline--bold">Contact us →</a>')
     s = s.replace('<a href="https://mangaroa.org/blogs/stories" class="link-underline">Read all stories</a>', '<a href="stories.html" class="link-underline">Read all stories</a>')
+    if 'rel="icon"' not in s:
+        s = s.replace("</title>\n", "</title>\n" + FAV + "\n", 1)
     open(p, "w", encoding="utf-8").write(s)
 
 if __name__ == "__main__":

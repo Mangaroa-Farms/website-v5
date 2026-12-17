@@ -562,3 +562,15 @@ video.hero__img { background: #1f2a22; }
   .intro2col { grid-template-columns: 1fr; gap: 24px; }
   .introdoors__cards { margin-top: 40px; }
 }
+
+/* Plain card row (Drop in any day): no box, image + green linked title, like "Featured programmes" */
+.crow--plain .crow__row { gap: 8px; }
+.crow--plain .card35 { background: none; border: 0; border-radius: 0; }
+.crow--plain .card35__img { display: block; aspect-ratio: 3 / 4; }
+.crow--plain .card35__body { padding: 24px 16px 0 0; gap: 10px; }
+.crow--plain .card35 h3 { color: var(--green); }
+.crow--plain .card35 h3 a { color: inherit; text-decoration: none; }
+.crow--plain .card35 h3 a span { font-size: .7em; vertical-align: .12em; display: inline-block; transition: transform .2s; }
+.crow--plain .card35:hover h3 a span { transform: translateX(3px); }
+.crow--plain .card35 h3 a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.crow--plain .card35 p { color: #5d5b53; }
