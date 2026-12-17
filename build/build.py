@@ -555,10 +555,10 @@ def update_home():
     banner = '''<!-- 03 Purpose photo · scrolling banner -->
 <section class="banner" data-banner aria-roledescription="carousel" aria-label="Photos of the farm">
   <div class="banner__track">
-    <img src="images/p/aeb70019fa.jpg" alt="Frosty morning over the Mangaroa River and paddocks">
-    <img src="images/p/6f27faf9cc.jpg" alt="" loading="lazy">
-    <img src="images/p/4756d3cde4.jpg" alt="" loading="lazy">
-    <img src="images/p/6c79a0aaa8.jpg" alt="" loading="lazy">
+    <img src="images/banner/banner-1.jpg" alt="Golden evening light over the Mangaroa valley">
+    <img src="images/banner/banner-2.jpg" alt="The farm campus and market gardens from above" loading="lazy">
+    <img src="images/banner/banner-3.jpg" alt="The Mangaroa River bending around regenerating hills" loading="lazy">
+    <img src="images/banner/banner-4.jpg" alt="Layered hills and pasture across the valley" loading="lazy">
   </div>
   <button type="button" class="banner__arrow banner__arrow--prev" aria-label="Previous photo">←</button>
   <button type="button" class="banner__arrow banner__arrow--next" aria-label="Next photo">→</button>
