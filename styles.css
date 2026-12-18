@@ -634,3 +634,26 @@ video.hero__img { background: #1f2a22; }
   .mood--std img { width: 240px; height: 210px; } .mood--wide img { width: 330px; height: 210px; } .mood--tall img { width: 190px; height: 265px; }
   .moodboard { padding-bottom: 64px; }
 }
+
+/* ===== Motion (whisper) — website-engine vocabulary: fade · slide-up · slight zoom · delay ===== */
+@media (prefers-reduced-motion: no-preference) {
+  /* conductor stagger */
+  [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity .6s ease-out, transform .6s ease-out; transition-delay: calc(var(--beat, 0) * 140ms); will-change: opacity, transform; }
+  [data-reveal].is-in { opacity: 1; transform: none; }
+  /* opening sequence (the only timer) */
+  .hero .nav-stagger, .hero__title, .hero__lede, .hero__ctas, .hero__follow { opacity: 0; transform: translateY(14px); transition: opacity .7s ease-out, transform .7s ease-out; }
+  body.is-loaded .hero__title { opacity: 1; transform: none; transition-delay: .15s; }
+  body.is-loaded .hero__lede { opacity: 1; transform: none; transition-delay: .45s; }
+  body.is-loaded .hero__ctas { opacity: 1; transform: none; transition-delay: .75s; }
+  body.is-loaded .hero__follow { opacity: 1; transform: none; transition-delay: 1.05s; }
+  /* divider breathe (scroll-scrubbed, whisper 4%) */
+  .wideband { overflow: hidden; }
+  .wideband img { transform: scale(var(--breathe, 1)); will-change: transform; }
+  /* hover vocabulary: images breathe */
+  .card4__img { overflow: hidden; border-radius: 6px; }
+  .card4__img img, .scard > img, .mood__item img, .biome__photos img { transition: transform .8s ease-out; }
+  .card4:hover .card4__img img, .scard:hover > img, .mood__item:hover img { transform: scale(1.03); }
+  /* hover vocabulary: underline slides in */
+  .link-arrow, .link-underline { text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .35s ease-out; }
+  .link-arrow:hover, .link-underline:hover { background-size: 100% 1px; }
+}
