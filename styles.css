@@ -609,13 +609,13 @@ video.hero__img { background: #1f2a22; }
 .footer__form button:hover { background: #ead68f; }
 
 /* Chapter structure: nav-order chapters with full-bleed dividers */
-.chapterhead { padding: 96px 0 8px; text-align: center; }
+.chapterhead { padding: 112px 0 88px; text-align: center; }
 .chapterhead .eyebrow { font-size: 15px; letter-spacing: .24em; }
 .chapterhead__line { margin: 14px auto 0; max-width: 720px; font-family: var(--font-heading); font-size: 30px; line-height: 40px; color: var(--ink); }
 .factband { padding: 40px 0 96px; text-align: center; }
 .factband p { font-size: 16px; color: var(--sage); line-height: 26px; }
 .tickerband { padding: 32px 0 56px; }
-@media (max-width: 900px) { .chapterhead { padding: 56px 0 0; } .chapterhead__line { font-size: 23px; line-height: 31px; } }
+@media (max-width: 900px) { .chapterhead { padding: 64px 0 48px; } .chapterhead__line { font-size: 23px; line-height: 31px; } }
 
 /* Moodboard gallery (Explore) + farm chapter link + round-4 removals */
 .moodboard { padding: 24px 0 104px; background: var(--cream); }
