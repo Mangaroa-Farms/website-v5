@@ -226,3 +226,60 @@
   var v = document.querySelector('video.hero__img');
   if (v && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.pause(); v.removeAttribute('autoplay'); }
 })();
+
+/* ===== Motion layer (whisper) — conductor stagger · divider breathe · opening · moodboard drift ===== */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  /* opening sequence */
+  window.addEventListener('load', function () { document.body.classList.add('is-loaded'); });
+  setTimeout(function () { document.body.classList.add('is-loaded'); }, 1800); /* safety if load stalls */
+
+  /* conductor stagger: tag reveal children in reading order, one base beat (140ms) */
+  var SEL = '.eyebrow, h2, .h-section, .chapterhead__line, .body-lg, .btn-row, .link-underline, .card4, .scard, .pcard, .stat--card, .qa, .intro2col__text p';
+  document.querySelectorAll('section').forEach(function (sec) {
+    if (sec.classList.contains('hero') || sec.classList.contains('wideband') || sec.classList.contains('moodboard')) return;
+    var beat = 0;
+    sec.querySelectorAll(SEL).forEach(function (el) {
+      if (el.closest('[data-reveal]') && el.closest('[data-reveal]') !== el) return; /* no nesting */
+      el.setAttribute('data-reveal', '');
+      el.style.setProperty('--beat', Math.min(beat, 5));
+      beat++;
+    });
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { en.target.classList.toggle('is-in', en.isIntersecting); });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+
+  /* divider breathe: scrubbed by scroll, whisper 4%, reversible by construction */
+  var bands = Array.prototype.slice.call(document.querySelectorAll('.wideband img'));
+  var ticking = false;
+  function breathe() {
+    ticking = false;
+    var vh = window.innerHeight;
+    bands.forEach(function (img) {
+      var r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      var p = 1 - Math.min(Math.max((r.top + r.height / 2) / vh, 0), 1); /* 0→1 through viewport */
+      img.style.setProperty('--breathe', (1 + p * 0.04).toFixed(4));
+    });
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(breathe); } }, { passive: true });
+  breathe();
+
+  /* moodboard drift: items drift vertically out of sync while dragging sideways */
+  var mrow = document.querySelector('.moodboard__row');
+  if (mrow) {
+    var items = mrow.querySelectorAll('.mood__item');
+    mrow.addEventListener('scroll', function () {
+      requestAnimationFrame(function () {
+        var x = mrow.scrollLeft;
+        items.forEach(function (it, i) {
+          var dir = i % 2 ? 1 : -1;
+          it.style.transform = 'translateY(' + ((i % 2 ? 16 : 0) + dir * Math.sin(x / 260 + i) * 5).toFixed(1) + 'px)';
+        });
+      });
+    }, { passive: true });
+  }
+})();
