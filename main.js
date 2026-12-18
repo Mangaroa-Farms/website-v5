@@ -105,7 +105,7 @@
   document.querySelectorAll('[data-marquee]').forEach(function (el) { if (!el.hidden) new Marquee(el); });
 
   /* ---------- Drop in any day row: mouse drag to scroll (touch scrolls natively) ---------- */
-  var row = document.querySelector('.dropin__row');
+  var row = document.querySelector('.dropin__row') || document.querySelector('.moodboard__row');
   if (row) {
     var down = false, sx = 0, sl = 0, dist = 0;
     row.addEventListener('pointerdown', function (e) {

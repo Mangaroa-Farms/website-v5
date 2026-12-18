@@ -616,3 +616,21 @@ video.hero__img { background: #1f2a22; }
 .factband p { font-size: 16px; color: var(--sage); line-height: 26px; }
 .tickerband { padding: 32px 0 56px; }
 @media (max-width: 900px) { .chapterhead { padding: 56px 0 0; } .chapterhead__line { font-size: 23px; line-height: 31px; } }
+
+/* Moodboard gallery (Explore) + farm chapter link + round-4 removals */
+.moodboard { padding: 24px 0 104px; background: var(--cream); }
+.moodboard__row { display: flex; align-items: center; gap: 14px; overflow-x: auto; padding: 0 var(--pad-x); scroll-snap-type: x proximity; scrollbar-width: none; cursor: grab; }
+.moodboard__row::-webkit-scrollbar { display: none; }
+.moodboard__row:active { cursor: grabbing; }
+.mood__item { flex: 0 0 auto; margin: 0; scroll-snap-align: start; }
+.mood__item img { display: block; border-radius: 6px; object-fit: cover; }
+.mood--std img { width: 340px; height: 300px; }
+.mood--wide img { width: 480px; height: 300px; }
+.mood--tall img { width: 270px; height: 380px; }
+.mood__item:nth-child(even) { transform: translateY(16px); }
+.chapterlink { padding: 8px 0 72px; text-align: center; }
+.chapterlink a { font-size: 17px; font-weight: 600; }
+@media (max-width: 900px) {
+  .mood--std img { width: 240px; height: 210px; } .mood--wide img { width: 330px; height: 210px; } .mood--tall img { width: 190px; height: 265px; }
+  .moodboard { padding-bottom: 64px; }
+}
