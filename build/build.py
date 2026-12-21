@@ -168,7 +168,7 @@ def page(key, title, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@600;700&family=Source+Serif+4:ital,wght@1,400&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=23">
+<link rel="stylesheet" href="styles.css?v=24">
 </head>
 <body>
 
@@ -182,7 +182,7 @@ def page(key, title, body):
 {footer()}
 
 <div class="wf-tag" aria-hidden="true">Wireframe mock-up</div>
-<script src="main.js?v=23" defer></script>
+<script src="main.js?v=24" defer></script>
 </body>
 </html>
 '''
