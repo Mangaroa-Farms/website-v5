@@ -657,3 +657,16 @@ video.hero__img { background: #1f2a22; }
   .link-arrow, .link-underline { text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .35s ease-out; }
   .link-arrow:hover, .link-underline:hover { background-size: 100% 1px; }
 }
+
+/* Chapter heroes — impact-site section headers (full-bleed photo + scrim + serif title) */
+.chapterhero { position: relative; min-height: 580px; display: flex; align-items: center; overflow: hidden; color: #fff; }
+.chapterhero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(var(--breathe, 1)); will-change: transform; }
+.chapterhero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,24,17,.30) 0%, rgba(18,24,17,.46) 60%, rgba(18,24,17,.58) 100%); }
+.chapterhero__content { position: relative; z-index: 1; max-width: 1312px; }
+.chapterhero__title { font-family: var(--font-heading); font-weight: 400; font-size: 88px; line-height: 1.02; letter-spacing: -1.5px; }
+.chapterhero__line { margin-top: 22px; max-width: 520px; font-size: 19px; line-height: 30px; color: rgba(255,255,255,.92); }
+@media (max-width: 900px) {
+  .chapterhero { min-height: 420px; }
+  .chapterhero__title { font-size: 52px; }
+  .chapterhero__line { font-size: 16px; line-height: 25px; }
+}

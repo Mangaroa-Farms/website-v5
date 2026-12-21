@@ -238,7 +238,7 @@
   /* conductor stagger: tag reveal children in reading order, one base beat (140ms) */
   var SEL = '.eyebrow, h2, .h-section, .chapterhead__line, .body-lg, .btn-row, .link-underline, .card4, .scard, .pcard, .stat--card, .qa, .intro2col__text p';
   document.querySelectorAll('section').forEach(function (sec) {
-    if (sec.classList.contains('hero') || sec.classList.contains('wideband') || sec.classList.contains('moodboard')) return;
+    if (sec.classList.contains('hero') || sec.classList.contains('wideband') || sec.classList.contains('chapterhero') || sec.classList.contains('moodboard')) return;
     var beat = 0;
     sec.querySelectorAll(SEL).forEach(function (el) {
       if (el.closest('[data-reveal]') && el.closest('[data-reveal]') !== el) return; /* no nesting */
@@ -250,10 +250,13 @@
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) { en.target.classList.toggle('is-in', en.isIntersecting); });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  document.querySelectorAll('.chapterhero__title, .chapterhero__line').forEach(function (el, ) {
+    el.setAttribute('data-reveal',''); el.style.setProperty('--beat', el.classList.contains('chapterhero__line') ? 1 : 0); io.observe(el);
+  });
   document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
 
   /* divider breathe: scrubbed by scroll, whisper 4%, reversible by construction */
-  var bands = Array.prototype.slice.call(document.querySelectorAll('.wideband img'));
+  var bands = Array.prototype.slice.call(document.querySelectorAll('.wideband img, .chapterhero__bg'));
   var ticking = false;
   function breathe() {
     ticking = false;
