@@ -690,3 +690,16 @@ video.hero__img { background: #1f2a22; }
 /* Featured-in links: quiet hover lift */
 .featured__logos a { display: inline-flex; align-items: center; text-decoration: none; opacity: 1; transition: opacity .25s ease; }
 .featured__logos a:hover { opacity: .65; }
+
+/* Stay / Host duo (Explore) */
+.duo { padding: 32px 0 104px; background: var(--cream); }
+.duo__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.duo__card { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.duo__img { aspect-ratio: 16 / 9; overflow: hidden; }
+.duo__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease-out; }
+.duo__card:hover .duo__img img { transform: scale(1.03); }
+.duo__card .eyebrow { margin: 28px 32px 0; }
+.duo__card h3 { font-family: var(--font-heading); font-weight: 400; font-size: 34px; line-height: 40px; margin: 10px 32px 0; }
+.duo__card .body-lg { margin: 14px 32px 0; }
+.duo__card .btn-row { margin: 24px 32px 32px; margin-top: auto; padding-top: 24px; }
+@media (max-width: 900px) { .duo__grid { grid-template-columns: 1fr; } .duo__card h3 { font-size: 27px; line-height: 33px; } }
